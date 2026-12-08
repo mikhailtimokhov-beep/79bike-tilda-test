@@ -55,7 +55,7 @@ window.MODELS = [
     },
     colors: { frame: ["Чёрный", "Белый"], accents: [], names: ["Exclusive Black (эксклюзивный чёрный)", "Exclusive White (эксклюзивный белый)"] },
     price: 372000,
-    oldPrice: 420000,
+    oldPrice: 530000,  // 08.12.2026 (Михаил): зачёркнутая цена как на falcon-bike.ru
     flags: []
   },
   {
@@ -101,7 +101,7 @@ window.MODELS = [
     // к чёрной раме — ещё полностью чёрный «Black Edition (чёрная серия)», бывш. «Эксклюзив Black» (25.10: серые вставки = тот же цвет, объединены)
     colors: { frame: ["Чёрный", "Серебристый"], accents: ["Фиолетовый", "Жёлтый", "Красный"], extra: ["Black Edition (чёрная серия)"], names: ["Black Purple (чёрный с фиолетовым)", "Black Red (чёрный с красным)", "Black Yellow (чёрный с жёлтым)", "Black Edition (чёрная серия)", "Silver Purple (серебристый с фиолетовым)", "Silver Red (серебристый с красным)", "Silver Yellow (серебристый с жёлтым)"] },
     price: 310000,
-    oldPrice: 400000,
+    oldPrice: 440000,  // 08.12.2026 (Михаил): зачёркнутая цена как на falcon-bike.ru
     flags: []
   },
   {
@@ -147,7 +147,7 @@ window.MODELS = [
     // 79bikeofficial.com: Black/Gold, Black/Purple, Black/Yellow
     colors: { frame: ["Чёрный"], accents: ["Фиолетовый", "Золотой", "Жёлтый"], names: ["Black Purple (чёрный с фиолетовым)", "Black Gold (чёрный с золотым)", "Black Yellow (чёрный с жёлтым)"] },
     price: 355000,
-    oldPrice: 390000,
+    oldPrice: 510000,  // 08.12.2026 (Михаил): зачёркнутая цена как на falcon-bike.ru
     flags: []
   },
   {
@@ -192,7 +192,7 @@ window.MODELS = [
     },
     colors: { frame: ["Чёрный"], accents: [], names: ["Black Edition (чёрная серия)"] },
     price: 280000,
-    oldPrice: 330000,
+    oldPrice: 400000,  // 08.12.2026 (Михаил): зачёркнутая цена как на falcon-bike.ru
     flags: []                  // тормоза перед 220 / зад 203 — как в данных falcon-bike.ru (26.10.2026)
   },
   {
@@ -302,8 +302,8 @@ window.MODELS = [
       motorLight: false         // подсветки двигателя нет; свет — полностью светодиодный, дальний и ближний (руководство Y-VOLT)
     },
     colors: { frame: ["Белый графит", "Серый графит"], accents: [] }, // решение Михаила 26.10.2026, как на falcon-bike.ru
-    price: 495000,           // цена в России — ответ Михаила 19.10.2026 (третья порция, подтверждена в пятой); зачёркнутой нет
-    oldPrice: null,
+    price: 495000,           // цена в России — ответ Михаила 19.10.2026 (третья порция, подтверждена в пятой)
+    oldPrice: 710000,  // 08.12.2026 (Михаил): зачёркнутая цена как на falcon-bike.ru
     flags: []
   }
 ];
