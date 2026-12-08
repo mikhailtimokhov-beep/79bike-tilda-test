@@ -577,7 +577,7 @@
   var FIT_RANGE = { pro: [150, 185], gt: [150, 185], light: [150, 185], "lynx-trail": [155, 195], "lynx-x": [155, 195], "surge-v": [165, 195] };
   var H_MIN = 140, H_MAX = 205; /* рост в подборе — единый диапазон для всего сайта (решение Михаила 26.10.2026) */
   var W_MIN = 40, W_MAX = 150, FIT_KEY = "fb_fit"; /* вес райдера в примерке, кг; рост и вес запоминаем вместе */
-  /* лимит веса для примерки: fitMaxKg (решение Михаила 26.10 — Surge V 130 кг), иначе паспортная нагрузка payloadKg */
+  /* лимит веса для примерки: fitMaxKg (с 08.12.2026 не задан ни у одной модели: 120 кг везде), иначе паспортная нагрузка payloadKg */
   function fitMaxKg(m) { return m.fitMaxKg || (m.specs && m.specs.payloadKg) || 0; }
   function initViz(id, getSlug, getColor) {
     var svg = $(id + "-svg"); if (!svg) return null;
