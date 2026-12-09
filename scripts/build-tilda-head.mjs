@@ -54,7 +54,7 @@ const cfg = `window.COOKIE_BANNER_CONFIG={policyUrl:"${POLICY}",operator:"ИП �
 const jsMin = (await terser(cfg + "\n" + js + "\n" + goals, { compress: { passes: 1 }, mangle: true, format: { comments: false } })).code;
 const cssMin = csso(readFileSync(join(ROOT, "src/rep/cookie-banner.css"), "utf8"), { restructure: false }).css;
 
-const out = `<!-- ${FALCON ? "FALCON-BIKE" : "79BIKE"}: баннер cookie и Яндекс Метрика (счётчик ${METRIKA_ID}) ${ALWAYS ? "сразу при открытии страницы, баннер — уведомление" : "только после согласия"}. Собрано scripts/build-tilda-head.mjs, ${new Date().toISOString().slice(0, 10)}. Не править вручную — правки в репозитории 79bike-tilda-test. Прежний код (счётчик 101107975 без согласия) — overrides/tilda-head-old-2910.html -->
+const out = `<!-- ${FALCON ? "FALCON-BIKE" : "79BIKE"}: баннер cookie и Яндекс Метрика (счётчик ${METRIKA_ID}) ${ALWAYS ? "сразу при открытии страницы, баннер — уведомление" : "только после согласия"}. Собрано scripts/build-tilda-head.mjs, ${new Date().toISOString().slice(0, 10)}. Не править вручную — правки в репозитории 79bike-tilda-test. -->
 <style data-b79="cookie-banner">${cssMin}</style>
 <script data-b79="cookie-banner">${jsMin.replace(/<\/script/gi, "<\\/script")}</script>
 `;

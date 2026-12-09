@@ -130,13 +130,14 @@
       '<p class="soc__h">Мы в соцсетях</p><div class="soc__row">' + a("tg", "Telegram-канал", "https://t.me/bike79russia") + a("vk", "ВКонтакте", "https://vk.com/79bike") + a("rt", "RUTUBE", RUTUBE) + a("dz", "Дзен", DZEN) + "</div></div>";
   }
   function footer() {
+    var showroomOnly = slug === "surge-v";
     return '<footer class="foot"><div class="wrap"><h2 class="vh">Разделы сайта и контакты</h2><div class="foot__grid">' +
       '<div class="foot__brand" style="display:flex;flex-direction:column;gap:14px"><img class="logo-foot" src="assets/logo/falcon-bike-logo.svg" alt="Falcon Bike — официальный магазин 79BIKE в России" width="545" height="136"><p style="color:var(--mute);font-size:14px;max-width:34ch">' + "Официальный магазин 79BIKE в России: продажа, гарантия, сервис и запчасти для Falcon, Lynx и Y\u2011Volt. Доставка по всей стране." + '</p>' +
       '<p style="color:var(--mute);font-size:14px;max-width:34ch">Falcon-Bike — официальный магазин бренда 79BIKE в России. Официальное представительство 79BIKE — <a href="https://79bike.ru/" target="_blank" rel="noopener">79bike.ru</a>, там же список официальных дилеров по городам.</p>' +
       footSoc() + '</div>' +
       '<div><h3>Модели</h3><ul>' + ORDER.map(function (s) { return '<li><a href="' + FILE[s] + '">' + esc(nb(bySlug(s).name)) + "</a></li>"; }).join("") + '<li><a href="compare.html">Сравнение моделей</a></li></ul></div>' +
       '<div><h3>Клиентам</h3><ul>' + FOOT_CLIENTS.map(function (c) { return '<li><a href="' + c[0] + '">' + c[1] + "</a></li>"; }).join("") + '</ul></div>' +
-      '<div class="foot__room"><h3>Шоурум в Москве</h3><div class="room"><span class="room__phone">' + PHONE + '</span><span class="room__row"><span class="open-dot" aria-hidden="true"></span>В удобное для вас время, по звонку</span><span class="room__row">Тест-драйв — в шоуруме в Москве</span><span class="room__row">Москва, ул. Речников, 21 — бизнес-пространство «Речников 21», м. «Кленовый бульвар»</span><span class="room__row"><b>Визит по предварительному звонку</b></span><a class="btn btn--main" href="testdrive.html#visit" style="min-height:46px;margin-top:4px">Тест-драйв (Москва и МО)</a></div></div>' +
+      '<div class="foot__room"><h3>Шоурум в Москве</h3><div class="room"><span class="room__phone">' + PHONE + '</span><span class="room__row"><span class="open-dot" aria-hidden="true"></span>В удобное для вас время, по звонку</span><span class="room__row">' + (showroomOnly ? "Surge V: осмотр и примерка в шоуруме" : "Тест-драйв — в шоуруме в Москве") + '</span><span class="room__row">Москва, ул. Речников, 21 — бизнес-пространство «Речников 21», м. «Кленовый бульвар»</span><span class="room__row"><b>Визит по предварительному звонку</b></span><a class="btn btn--main" href="' + (showroomOnly ? "contacts.html" : "testdrive.html#visit") + '" style="min-height:46px;margin-top:4px">' + (showroomOnly ? "Посмотреть в шоуруме" : "Тест-драйв (Москва и МО)") + '</a></div></div>' +
       '</div><div class="legal"><span>' + esc(C.footer ? C.footer.legal : "") + '</span><a href="https://falcon-bike.ru/declaration" target="_blank" rel="noopener">Декларация соответствия</a><a href="warranty.html">Гарантийная политика</a><a href="privacy.html">Политика обработки персональных данных</a><a href="consent.html">Согласие на обработку ПД</a><a href="#cookie-settings" data-cookie-settings>Настройки cookie</a></div>' +
       '<p class="legal" style="border:0;margin-top:0;padding-top:8px">' + esc(C.legal ? C.legal.text : "") + "</p>" +
       '<p class="legal" style="border:0;margin-top:0;padding-top:4px">© ' + new Date().getFullYear() + ' FALCON-BIKE (ИП Тимохов М. С.). Копирование материалов сайта без письменного разрешения правообладателя не допускается.</p></div></footer>';
@@ -577,8 +578,6 @@
   var FIT_RANGE = { pro: [150, 185], gt: [150, 185], light: [150, 185], "lynx-trail": [155, 195], "lynx-x": [155, 195], "surge-v": [165, 195] };
   var H_MIN = 140, H_MAX = 205; /* рост в подборе — единый диапазон для всего сайта (решение Михаила 26.10.2026) */
   var W_MIN = 40, W_MAX = 150, FIT_KEY = "fb_fit"; /* вес райдера в примерке, кг; рост и вес запоминаем вместе */
-  /* лимит веса для примерки: fitMaxKg (с 08.12.2026 не задан ни у одной модели: 120 кг везде), иначе паспортная нагрузка payloadKg */
-  function fitMaxKg(m) { return m.fitMaxKg || (m.specs && m.specs.payloadKg) || 0; }
   function initViz(id, getSlug, getColor) {
     var svg = $(id + "-svg"); if (!svg) return null;
     var h = 175, w = 75, pose = "sit";
@@ -721,7 +720,7 @@
     }
     function renderW(m) {
       m = m || bySlug(getSlug());
-      var N = fitMaxKg(m), sv = bySlug("surge-v"), svN = sv ? fitMaxKg(sv) : 0, wc = $(id + "-wcap");
+      var N = m.specs.payloadKg, wc = $(id + "-wcap");
       $(id + "-w").innerHTML = w + " <small>кг</small>"; $(id + "-wr").value = w;
       $(id + "-wminus").disabled = w <= W_MIN; $(id + "-wplus").disabled = w >= W_MAX;
       if (!N) { wc.hidden = true; return; }
@@ -729,8 +728,7 @@
       if (w <= N) { wc.dataset.ok = "1"; wc.innerHTML = '<span class="fit__tag">По весу: подходит</span> (до ' + N + "\u00a0кг)"; }
       else {
         wc.dataset.ok = "2";
-        wc.innerHTML = "Больше допустимой нагрузки " + esc(m.name) + " (" + N + "\u00a0кг) — подберём вариант в шоуруме." +
-          (m.slug !== "surge-v" && svN > N && w <= svN ? ' <a href="' + (FILE["surge-v"] || "surge-v.html") + '">Y\u2011Volt Surge V — до ' + svN + "\u00a0кг</a>" : "");
+        wc.innerHTML = "Больше допустимой нагрузки " + esc(m.name) + " (" + N + "\u00a0кг) — подберём вариант в шоуруме.";
       }
     }
     /* 26.10.2026: единый диапазон роста 140–205 см; изменение роста сообщаем странице (на подборе синхронизируется с верхним подбором) */
@@ -1248,6 +1246,7 @@
   function blogThumb(p) { return /assets\/gallery\/.+\.webp$/.test(p.cover || "") ? p.cover.replace(/\.webp$/, "-s.webp") : p.cover; }
   function blogFill(html) {
     return String(html || "").replace(/\{\{price:([\w-]+)\}\}/g, function (m, s) { var x = bySlugSafe(s); return x && x.price ? money(x.price) : "цена по запросу"; })
+      .replace(/\{\{seatMm:([\w-]+)\}\}/g, function (_, slug) { var model = bySlugSafe(slug); return model && model.specs.seatMm ? model.specs.seatMm + " мм" : "—"; })
       .replace(/\{\{credit:([\w-]+)\}\}/g, function (m, s) { var v = creditMin(s); return v && isFinite(v) ? money(v) : "—"; });
   }
   function blogCard(p) {
@@ -1837,8 +1836,8 @@ b.addEventListener("click",function(){var r=matchMedia("(prefers-reduced-motion:
     var pick = function () {
       var k, why;
       var alt = "";
-      if (exp === "new") { if (h < 165) { k = "light"; why = "Самая спокойная тяга, 8 кВт, и самая доступная цена в линейке."; alt = 'Чуть легче и мощнее — <a href="pro.html">Falcon Pro</a>.'; } else if (h <= 185) { k = "pro"; why = "Самый лёгкий Falcon, 59 кг: легко управлять и разворачивать. Сиденье 820 мм."; alt = 'Дешевле и спокойнее — <a href="lite.html">Falcon Lite</a>.'; } else { k = "lynx-trail"; why = "Длинная колёсная база 1270 мм и сиденье 855 мм: высокому райдеру не тесно. Нагрузка — до 120 кг."; alt = 'Больше мощности — <a href="gt.html">Falcon GT</a>.'; } }
-      else { if (h < 166) { k = "pro"; why = "Сиденье 830 мм и вес 59 кг: уверенно держите байк, даже при невысоком росте."; alt = 'Мощнее, а сиденье ниже — 820 мм — <a href="gt.html">Falcon GT</a>.'; } else if (h <= 185) { k = "gt"; why = "17 кВт и 610 Н·м для уверенной езды по бездорожью. Подходит при росте 150–185 см."; if (h >= 180) alt = 'Для жёсткого эндуро — <a href="surge-v.html">Y\u2011Volt Surge V</a>: 35 кВт, рост 165–195 см.'; } else { k = "surge-v"; why = "35 кВт и крупная рама: подходит при росте 165–195 см."; alt = 'Спокойнее и легче — <a href="lynx-trail.html">Falcon Lynx Trail</a>, тоже до 195 см.'; } }
+      if (exp === "new") { if (h < 165) { k = "light"; why = "Самая спокойная тяга, 8 кВт, и самая доступная цена в линейке."; alt = 'Чуть легче и мощнее — <a href="pro.html">Falcon Pro</a>.'; } else if (h <= 185) { k = "pro"; why = "Самый лёгкий Falcon, " + bySlug(k).specs.weightKg + " кг: легко управлять и разворачивать. Сиденье " + bySlug(k).specs.seatMm + " мм."; alt = 'Дешевле и спокойнее — <a href="lite.html">Falcon Lite</a>.'; } else { k = "lynx-trail"; why = "Длинная колёсная база 1270 мм и сиденье 855 мм: высокому райдеру не тесно. Нагрузка — до 120 кг."; alt = 'Больше мощности — <a href="gt.html">Falcon GT</a>.'; } }
+      else { if (h < 166) { k = "pro"; why = "Сиденье " + bySlug(k).specs.seatMm + " мм и вес " + bySlug(k).specs.weightKg + " кг: уверенно держите байк, даже при невысоком росте."; alt = 'Мощнее, а сиденье ниже — ' + bySlug("gt").specs.seatMm + ' мм — <a href="gt.html">Falcon GT</a>.'; } else if (h <= 185) { k = "gt"; why = "17 кВт и 610 Н·м для уверенной езды по бездорожью. Подходит при росте 150–185 см."; if (h >= 180) alt = 'Для жёсткого эндуро — <a href="surge-v.html">Y\u2011Volt Surge V</a>: 35 кВт, рост 165–195 см.'; } else { k = "surge-v"; why = "35 кВт и крупная рама: подходит при росте 165–195 см."; alt = 'Спокойнее и легче — <a href="lynx-trail.html">Falcon Lynx Trail</a>, тоже до 195 см.'; } }
       var m = bySlug(k);
       $("h-val").innerHTML = h + " <small>см</small>"; $("r-img").src = photoV(firstImg(k), "-m"); $("r-img").alt = m.name; $("r-img").className = COVER[k] ? "is-cover" : k === "surge-v" ? "is-studio" : "";
       $("r-name").textContent = m.name; $("r-why").textContent = why; $("r-alt").innerHTML = alt; $("r-alt").hidden = !alt; $("h-minus").disabled = h <= H_MIN; $("h-plus").disabled = h >= H_MAX; if (window.__vizPodbor && !pick.fromViz) window.__vizPodbor.setH(h); $("r-price").textContent = money(m.price); $("r-go").href = FILE[k]; $("r-go").textContent = "Смотреть " + SHORT[k].replace("Falcon ", ""); window.__pick = k;
