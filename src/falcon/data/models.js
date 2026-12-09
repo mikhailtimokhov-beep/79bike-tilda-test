@@ -3,8 +3,7 @@
 // + ответы Михаила 19.10.2026: цены, мощности GT/Lynx Trail, колёса Pro, цвета, оснащение.
 // Подвеска Falcon — 79bikeofficial.com (сравнительная таблица) и falcon-bike.ru (Fastace 2.0).
 // Размеры Falcon GT / Pro / Lynx Trail / Lite (габариты, ширина руля, колёсная база, клиренс) — схемы из папки Михаила
-// «Размеры байков» (assets/sizes/<slug>.webp), 19.10.2026. Высота сиденья — как на схемах (ответ Михаила 19.10.2026, четвёртая порция):
-// Pro 820 мм (в таблице было 830), Lynx Trail 855 мм (решение Михаила 24–26.10.2026: 855 везде; подпись на схеме перерисована 26.10.2026).
+// «Размеры байков», 19.10.2026. Высоты сидений — по базе знаний владельца от 07.12.2026.
 // Falcon Lynx X — лист спецификации производителя 79BIKE «LYNX X» (приложен Михаилом 19.10.2026); вес 83 кг с батареей — как в спецификации (шестая порция ответов),
 // старт продаж — 2027 год, цвет — рама чёрная, вставки золотые (ответ Михаила 19.10.2026, четвёртая порция).
 // oldPrice — зачёркнутая цена по текущему falcon-bike.ru (ответ Михаила 19.10.2026).
@@ -17,8 +16,6 @@ window.MODELS = [
   {
     slug: "gt",
     page: "gt.html",
-    // схема размеров из папки Михаила; seatMm — высота сиденья, напечатанная на схеме (для alt)
-    sizeImage: { src: "assets/sizes/gt.webp", seatMm: 830 },
     name: "Falcon GT",
     brand: "79BIKE",
     order: 1,
@@ -61,8 +58,6 @@ window.MODELS = [
   {
     slug: "pro",
     page: "pro.html",
-    // схема размеров из папки Михаила; seatMm — высота сиденья, напечатанная на схеме (для alt)
-    sizeImage: { src: "assets/sizes/pro.webp", seatMm: 820 },
     name: "Falcon Pro",
     brand: "79BIKE",
     order: 2,
@@ -79,7 +74,7 @@ window.MODELS = [
       voltage: 72,
       capacityAh: 35,
       rangeKm: "60–120",
-      seatMm: 830,               // 26.11.2026: по сайту производителя 79bike.com (Pro 830, GT 820); схема размеров показывает 820
+      seatMm: 830,
       wheelbaseMm: 1260,
       clearanceMm: 270,
       handlebarMm: 780,
@@ -126,7 +121,7 @@ window.MODELS = [
       voltage: 72,
       capacityAh: 40,
       rangeKm: "60–120",
-      seatMm: 855,               // каталог 79BIKE 2026 и ТЗ: выше, чем у GT (830) — ответ Михаила 24.10.2026
+      seatMm: 855,
       wheelbaseMm: 1270,
       clearanceMm: 270,
       handlebarMm: 780,
@@ -154,8 +149,6 @@ window.MODELS = [
     // slug и файл light / light.html оставлены прежними, чтобы не ломать ссылки, фото и якоря; название — Falcon Lite
     slug: "light",
     page: "light.html",
-    // схема размеров из папки Михаила; seatMm — высота сиденья, напечатанная на схеме (для alt)
-    sizeImage: { src: "assets/sizes/light.webp", seatMm: 820 },
     name: "Falcon Lite",
     brand: "79BIKE",
     order: 4,
