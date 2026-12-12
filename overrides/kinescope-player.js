@@ -42,13 +42,23 @@
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
   document.addEventListener("click", function (e) {
-    var a = e.target.closest && e.target.closest('a[href*="youtube.com/watch"],a[href*="youtu.be/"],a[href*=".mp4"]');
+    var a = e.target.closest && e.target.closest('a[href*="youtube.com/watch"],a[href*="youtu.be/"],a[href*=".mp4"],a[data-b79-k]');
     if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
     /* 31.10: свои ролики (vid/<имя>.mp4) — по имени файла; на Тильде самих mp4 нет */
-    var f = a.href.match(/\/([\w-]+)\.mp4(?:[?#]|$)/), m = a.href.match(/(?:v=|youtu\.be\/)([\w-]{11})/), hit = (f && MAP[f[1]]) || (m && MAP[m[1]]);
+    var f = a.href.match(/\/([\w-]+)\.mp4(?:[?#]|$)/), m = a.href.match(/(?:v=|youtu\.be\/)([\w-]{11})/), hit = byKey(a.getAttribute("data-b79-k")) || (f && MAP[f[1]]) || (m && MAP[m[1]]);
     if (!hit) return;
     e.preventDefault(); e.stopPropagation();
     open(hit.k, a.getAttribute("data-vt") || hit.t, hit.v);
   }, true);
+  function byKey(n) { return n ? MAP[n] : null; }
+  /* 13.12 UX R04: «открыть в новой вкладке» (колёсико, Ctrl/Cmd, меню) вело на vid/<имя>.mp4 — на Тильде такого файла нет (404); подставляем адрес плеера */
+  function swapHref(e) {
+    if (e.type === "pointerdown" && e.button === 0 && !e.ctrlKey && !e.metaKey && !e.shiftKey) return;
+    var a = e.target.closest && e.target.closest('a[href*=".mp4"]'); if (!a) return;
+    var f = a.href.match(/\/([\w-]+)\.mp4(?:[?#]|$)/); if (!f || !MAP[f[1]]) return;
+    a.setAttribute("data-b79-k", f[1]); a.href = "https://kinescope.io/embed/" + MAP[f[1]].k;
+  }
+  document.addEventListener("pointerdown", swapHref, true);
+  document.addEventListener("contextmenu", swapHref, true);
   window.B79_KINESCOPE_OPEN = open;
 })();
