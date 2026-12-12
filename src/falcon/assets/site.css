@@ -1206,7 +1206,7 @@ html:has(body[data-page="model"]){scroll-padding-top:128px}
   .fh__bul a{grid-template-columns:44px 1fr;column-gap:12px;align-items:center}
   .fh__ic{grid-row:span 2;margin:0;width:44px;height:44px}
   .fh__bul b{font-size:15px}.fh__bul small{font-size:13px}
-  .fh__cta{grid-template-columns:1fr 1fr}
+  .fh__cta{grid-template-columns:minmax(0,1fr)}
   .fh__models{gap:10px}
   .fh__m{padding:8px 10px 10px;border-radius:18px}
   .fh__m img{aspect-ratio:16/8}
