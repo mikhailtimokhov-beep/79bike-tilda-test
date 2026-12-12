@@ -1719,6 +1719,7 @@
     var apply = function () {
       document.querySelectorAll("#cmp-pick .chip").forEach(function (b) { b.setAttribute("aria-pressed", on.indexOf(b.dataset.k) >= 0); });
       document.querySelectorAll("#cmp-full [data-col]").forEach(function (c) { c.hidden = on.indexOf(c.dataset.col) < 0; });
+      var cf = $("cmp-full"); if (cf) cf.classList.toggle("is-fit", on.length <= 2); /* 13.12 UX F01: две модели помещаются в экран телефона */
       document.querySelectorAll("#cmp-full tr").forEach(function (tr) {
         if (tr.classList.contains("is-go") || tr.classList.contains("is-price")) return;
         var v = []; tr.querySelectorAll("td[data-col]").forEach(function (td) { if (!td.hidden) v.push(td.textContent); });

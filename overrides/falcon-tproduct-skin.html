@@ -13,6 +13,9 @@ html.fb-tp body{font-family:'TildaSans',Arial,sans-serif;-webkit-font-smoothing:
 .fbtp-ic{display:none;width:44px;height:44px;align-items:center;justify-content:center;border-radius:12px;color:#fff;text-decoration:none}
 .fbtp-crumb{font-size:14px;color:#9b9bab;padding-top:22px;padding-bottom:6px}.fbtp-crumb a{color:#9b9bab;text-decoration:none}.fbtp-crumb a:hover{color:#fff}.fbtp-crumb span{margin:0 8px}
 @media (max-width:900px){.fbtp-nav,.fbtp-tel{display:none}.fbtp-ic{display:inline-flex;margin-left:auto}.fbtp-ic+.fbtp-ic{margin-left:0}.fbtp-logo img{height:30px}}
+/* 13.12 UX F05: корзина на карточке запчасти — те же правила, что в overrides/store-bridge-falcon.js (на /tproduct/ он не подключён) */
+@media (max-width:640px){html.fb-tp .t706__cartwin .t-radio__control{font-size:16px!important;line-height:1.35!important;min-height:44px;display:flex;align-items:center;margin:0!important;padding-top:0!important;padding-bottom:0!important;box-sizing:border-box}}
+html.fb-tp .t706__cartwin .fb-terms{display:inline-flex;align-items:center;min-height:44px;font-size:16px;color:#5b3fe0;text-decoration:underline}
 /* карточка товара */
 html.fb-tp .t-store__prod-snippet__container{padding-top:12px!important;padding-bottom:56px!important;background:none!important}
 html.fb-tp .t-store__product-snippet{background:#15151d;border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:24px 8px;box-sizing:border-box;max-width:1240px;margin:0 auto}
@@ -65,6 +68,14 @@ html.fb-tp .t706__cartwin,html.fb-tp .t706__cartwin *{color-scheme:light}
       '<div class="fbtp-legal">© FALCON-BIKE (ИП Тимохов М. С.). Копирование материалов сайта без письменного разрешения правообладателя не допускается. <a href="/privacy" style="display:inline">Политика конфиденциальности</a></div></div>';
     document.body.appendChild(f);
   }
+  /* 13.12 UX F05: ссылка на условия под вариантами доставки */
+  function terms() {
+    var w = document.querySelector(".t706__cartwin"); if (!w) return false; if (w.querySelector(".fb-terms")) return true;
+    var g = w.querySelector(".t-radio__wrapper-delivery") || w.querySelector(".t-radio__wrapper"); if (!g) return false;
+    var l = document.createElement("a"); l.className = "fb-terms"; l.href = "/delivery"; l.target = "_blank"; l.rel = "noopener"; l.textContent = "Условия доставки и оплаты"; l.setAttribute("aria-label", "Условия доставки и оплаты, откроется в новой вкладке");
+    g.insertAdjacentElement("afterend", l); return true;
+  }
+  var n = 0, iv = setInterval(function () { if (terms() || ++n > 60) clearInterval(iv); }, 500);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
 })();
 </script>

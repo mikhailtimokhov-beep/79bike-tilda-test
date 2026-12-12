@@ -60,5 +60,6 @@
   }
   document.addEventListener("pointerdown", swapHref, true);
   document.addEventListener("contextmenu", swapHref, true);
+  document.addEventListener("keydown", function (e) { if (e.key === "Enter" && (e.ctrlKey || e.metaKey || e.shiftKey)) swapHref(e); }, true);
   window.B79_KINESCOPE_OPEN = open;
 })();
