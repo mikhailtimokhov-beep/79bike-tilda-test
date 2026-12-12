@@ -819,8 +819,8 @@
     /* порядок — решение Михаила 25.10: Pro, GT, Lynx, Lite, Y-Volt */
     var list = ["pro", "gt", "lynx-trail", "light", "surge-v"].filter(function (s) { return galItems(s).length >= 3; });
     if (!list.length) return "";
-    return sec("gallery", "Фотогалерея", '<div class="ptabs" role="tablist" aria-label="Модель" id="hgal-tabs">' + list.map(function (s, i) { return '<button type="button" role="tab" id="hgal-t-' + s + '" aria-controls="hgal-' + s + '" aria-selected="' + (i === 0) + '" tabindex="' + (i === 0 ? 0 : -1) + '" data-k="' + s + '">' + esc(SHORT[s]) + "</button>"; }).join("") + "</div>" +
-      list.map(function (s, i) { return '<div class="hgal" role="tabpanel" id="hgal-' + s + '" aria-labelledby="hgal-t-' + s + '"' + (i ? " hidden" : "") + ">" + galHtml(s, { max: 5, noChips: true }) + '<a class="pgal__link" href="' + FILE[s] + '#gallery">Все фото ' + esc(SHORT[s]) + " " + ICON.chev + "</a></div>"; }).join(""));
+    /* 12.12.2026 (Михаил): вместо вкладок — все галереи подряд, у каждой заголовок модели */
+    return sec("gallery", "Фотогалерея", list.map(function (s) { return '<div class="hgal" id="hgal-' + s + '"><h3 class="h3 hgal__h">' + esc(SHORT[s]) + "</h3>" + galHtml(s, { max: 5, noChips: true }) + '<a class="pgal__link" href="' + FILE[s] + '#gallery">Все фото ' + esc(SHORT[s]) + " " + ICON.chev + "</a></div>"; }).join(""));
   }
   P.model = function () {
     var m = bySlug(slug), mc = (C.models && C.models[slug]) || {}, vs = photos(slug), soon = m.status === "soon";
@@ -2285,13 +2285,6 @@ b.addEventListener("click",function(){var r=matchMedia("(prefers-reduced-motion:
         var b = e.target.closest(".pgal__it"); if (b) open(g, b);
       });
     });
-    var ht = $("hgal-tabs");
-    if (ht) {
-      var tabs = ht.querySelectorAll('[role="tab"]');
-      var pick = function (t, f) { tabs.forEach(function (x) { var on = x === t; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; $("hgal-" + x.dataset.k).hidden = !on; }); if (f) t.focus(); };
-      ht.addEventListener("click", function (e) { var t = e.target.closest('[role="tab"]'); if (t) pick(t); });
-      ht.addEventListener("keydown", function (e) { var i = [].indexOf.call(tabs, document.activeElement), d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (i < 0 || !d) return; e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true); });
-    }
     var box, img, cap, cnt, list = [], idx = 0, last = null, tx = null, ty = 0;
     function build() {
       document.body.insertAdjacentHTML("beforeend", '<div class="glb" id="glb" role="dialog" aria-modal="true" aria-label="Фотогалерея" hidden><div class="glb__top"><span class="glb__cnt" id="glb-cnt" aria-live="polite"></span><button type="button" class="glb__x" data-gclose aria-label="Закрыть">' + ICON.close + '</button></div><div class="glb__stage" data-gclose><img id="glb-img" alt=""><button type="button" class="glb__nav glb__nav--prev" data-gstep="-1" aria-label="Предыдущее фото">' + ICON.chev + '</button><button type="button" class="glb__nav glb__nav--next" data-gstep="1" aria-label="Следующее фото">' + ICON.chev + '</button></div><p class="glb__cap" id="glb-cap"></p></div>');
