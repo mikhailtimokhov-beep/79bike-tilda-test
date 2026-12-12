@@ -655,7 +655,7 @@ img.is-studio{filter:brightness(1.17) contrast(1.04)}
   .cmp-full.is-fit table{table-layout:fixed}
   .cmp-full.is-fit th,.cmp-full.is-fit td{padding-inline:4px;font-size:13px}
   .cmp-full.is-fit th[data-col],.cmp-full.is-fit td{min-width:0;white-space:normal;overflow-wrap:break-word;hyphens:auto}
-  .cmp-full.is-fit th:first-child{width:108px;min-width:0;padding-left:6px;padding-right:0;font-size:12px;overflow-wrap:break-word;hyphens:auto}
+  .cmp-full.is-fit th:first-child{width:108px;min-width:0;padding-left:6px;padding-right:5px;font-size:12px;overflow-wrap:break-word;hyphens:auto}
   .cmp-full.is-fit .is-go .btn{width:100%;padding-inline:4px;font-size:13px}
   .cmp-full.is-fit thead th{top:64px}
   .cmp-full.is-fit + .cmp-hint{display:none}
