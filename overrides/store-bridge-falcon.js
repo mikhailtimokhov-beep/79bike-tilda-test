@@ -16,6 +16,16 @@
     /* 03.11 Михаил, UX-01 п.3 «Убери вообще»: в нижней панели нет картинки, модели и цены — чат и главная кнопка */
     'body.fb-native .dock__pic,body.fb-native .dock__txt{display:none!important}body.fb-native .dock .btn{flex:1}' +
     'body.fb-native[data-page="model"] .t-rec[data-record-type="744"],body.fb-native[data-page="model"] .t-rec[data-record-type="786"]{position:absolute!important;left:-10000px!important;top:0!important;width:1200px!important;height:1px!important;overflow:hidden!important}';
+  /* 13.12 UX F05: варианты доставки и оплаты в корзине — крупнее и удобны для пальца; рядом ссылка на условия */
+  css.textContent += '@media (max-width:640px){.t706__cartwin .t-radio__control{font-size:16px!important;line-height:1.35!important;min-height:44px;display:flex!important;align-items:center;margin:0!important;padding-top:0!important;padding-bottom:0!important;box-sizing:border-box}}' +
+    '.t706__cartwin .fb-terms{display:inline-flex;align-items:center;min-height:44px;font-size:16px;color:#5b3fe0;text-decoration:underline}';
+  function termsLink() {
+    var w = document.querySelector(".t706__cartwin"); if (!w || w.querySelector(".fb-terms")) return !!w;
+    var g = w.querySelector(".t-radio__wrapper-delivery") || w.querySelector(".t-radio__wrapper"); if (!g) return false;
+    var a = document.createElement("a"); a.className = "fb-terms"; a.href = "/delivery"; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Условия доставки и оплаты"; a.setAttribute("aria-label", "Условия доставки и оплаты, откроется в новой вкладке");
+    g.insertAdjacentElement("afterend", a); return true;
+  }
+  var tl = 0, tv = setInterval(function () { if (termsLink() || ++tl > 60) clearInterval(tv); }, 500);
   (document.head || document.documentElement).appendChild(css);
   // каталоги магазина (/accessories и разделы): каталог t786 и поиск t838 Тильды переезжают в оболочку нового дизайна (#b79-tilda-slot),
   // старое оформление страницы (zero-блоки, хлебные крошки Тильды) скрыто, карточки — в цветах нового дизайна

@@ -1863,7 +1863,10 @@ b.addEventListener("click",function(){var r=matchMedia("(prefers-reduced-motion:
       $("g-img").srcset = photoSet(im.src); $("g-img").src = im.src; $("g-img").alt = bySlug(slug).name + ", " + v.label;
       $("g-view").textContent = VIEWS[im.view] || "";
       $("g-thumbs").innerHTML = v.images.length > 1 ? v.images.map(function (x, i) { return '<button type="button" aria-label="' + esc(VIEWS[x.view] || "Фото " + (i + 1)) + '" aria-pressed="' + (i === vi) + '" data-i="' + i + '"><img src="' + esc(photoV(x.src, "-s")) + '" alt=""></button>'; }).join("") : "";
-      $("g-chips").innerHTML = chipsHtml(slug, ci);
+      /* 13.12 UX F10: после выбора цвета клавиатурой фокус остаётся на той же кнопке */
+      var gc = $("g-chips"), fi = [].indexOf.call(gc.querySelectorAll(".chip"), document.activeElement);
+      gc.innerHTML = chipsHtml(slug, ci);
+      if (fi >= 0) { var nf = gc.querySelectorAll(".chip")[fi]; if (nf) nf.focus({ preventScroll: true }); }
       $("g-color").textContent = v.label;
       if ($("buy-cart")) { $("buy-cart").dataset.ci = ci; bikeBtn(); }
       var sm = photoV(v.images[0].src, "-s");
@@ -1871,6 +1874,8 @@ b.addEventListener("click",function(){var r=matchMedia("(prefers-reduced-motion:
       if ($("osum")) { $("osum-img").src = sm; $("osum-color").textContent = "Цвет: " + v.label; $("osum-in").value = v.label; }
       if (viz) viz.render();
     };
+    /* 13.12 UX F07: у цвета с одним фото нет миниатюр — место под них держим, чтобы кнопки цвета не прыгали */
+    $("g-thumbs").classList.toggle("is-hold", vs.some(function (v) { return v.images.length > 1; }));
     var viz = null;
     function bikeBtn() { var b = $("buy-cart"); if (!b) return; var id = "bike:" + slug + ":" + b.dataset.ci, q = 0; CART.all().forEach(function (x) { if (x.id === id) q = x.q; }); b.innerHTML = ICON.cartS + (q ? "В корзине · перейти" : "В корзину"); b.classList.toggle("is-added", !!q); }
     if ($("buy-cart")) $("buy-cart").addEventListener("click", function () { var id = "bike:" + slug + ":" + this.dataset.ci, has = CART.all().some(function (x) { return x.id === id; }); if (has) { location.href = "parts.html#cart"; return; } CART.add(id, 1); bikeBtn(); });
