@@ -934,6 +934,7 @@ body:not(.reg-msk):not(.reg-near):not(.reg-rf) [data-reg]:not([data-reg~="msk"])
   .glb__nav{top:auto;bottom:-62px;margin:0;width:46px;height:46px}
   .glb__nav--prev{left:12px}.glb__nav--next{right:12px}
   .glb__cap{padding:14px 70px 22px;font-size:14px;min-height:76px}
+  .glb__cap[hidden]{display:block!important;visibility:hidden} /* 13.12 UX H3: без подписи место под стрелки остаётся */
 }
 
 /* ===== Блог: blog.html, post.html, «Полезное» на главной (агент блога, 24.10.2026) ===== */

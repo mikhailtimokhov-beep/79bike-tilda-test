@@ -1567,6 +1567,8 @@
   });
   document.addEventListener("click", function (e) { if (!e.target.closest(".nav__item")) closeDrops(); });
   document.addEventListener("click", function (e) { var o = e.target.closest("[data-rv-open]"); if (o) { var d = document.getElementById("rvd"); if (d && d.showModal) d.showModal(); return; } var c = e.target.closest("[data-rv-close]"); if (c) { c.closest("dialog").close(); return; } if (e.target.id === "rvd") e.target.close(); });
+  /* 13.12 UX H4: обработчик Esc Тильды (t1093) отменяет штатное закрытие окон — закрываем «Ещё отзывы» и «Как считается запас хода» сами */
+  window.addEventListener("keydown", function (e) { if (e.key !== "Escape") return; var d = document.querySelector("dialog.rvd[open],dialog.rqd[open]"); if (d) { e.preventDefault(); e.stopPropagation(); d.close(); } }, true);
   document.addEventListener("click", function (e) { var b = e.target.closest(".av__more"); if (!b) return; var c = b.closest(".av__card"); c.classList.toggle("is-open"); b.textContent = c.classList.contains("is-open") ? "Свернуть" : "Читать полностью"; });
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape") return;
