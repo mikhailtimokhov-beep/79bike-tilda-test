@@ -94,8 +94,7 @@
       return '<a href="' + FILE[s] + '"' + cur(FILE[s]) + '><span class="mega__pic">' + imgTag(s, firstImg(s), "", ' loading="lazy" decoding="async"') + '</span><span style="display:flex;flex-direction:column;gap:2px;color:var(--fg);font-weight:700">' + esc(m.name) + '<span>' + (m.price ? money(m.price) : "Старт продаж в 2027") + "</span></span></a>";
     }).join("") + '<div class="mega__links"><a class="mega__all" href="podbor.html"' + cur("podbor.html") + '>Подобрать по росту и весу</a><a class="mega__all" href="compare.html"' + cur("compare.html") + '>Сравнить модели</a><a class="mega__all" href="video.html"' + cur("video.html") + '>Видеообзоры</a></div>';
     var isModel = page === "model" || ["podbor.html", "compare.html", "video.html"].indexOf(here) >= 0, isClient = page === "post" || page === "manual" || CLIENTS.some(function (c) { return c[0] === here; });
-    return '<p class="promo"><span class="wrap" style="display:block"><a class="promo__a" href="testdrive.html#visit"><span class="promo__l">Записаться на тест-драйв в шоуруме «Речников 21» — Москва и МО</span><span class="promo__s">Записаться на тест-драйв</span></a></span></p>' +
-      '<header class="top"><div class="wrap">' +
+    return '<header class="top"><div class="wrap">' +
       '<a class="logo" href="index.html" aria-label="Falcon Bike — официальный магазин 79BIKE в России"><picture><img src="assets/logo/falcon-bike-logo.svg" alt="Falcon Bike — официальный магазин 79BIKE в России" width="545" height="136"></picture></a>' +
       '<nav class="nav" aria-label="Основное меню">' +
         '<div class="nav__item"><button class="nav__btn' + (isModel ? " is-current" : "") + '" type="button" aria-expanded="false" aria-controls="dd-models">Модели' + ICON.chev + '</button><div class="drop mega" id="dd-models" hidden>' + mega + "</div></div>" +
