@@ -1961,3 +1961,10 @@ body[data-page="parts"] .pc__fab{bottom:calc(160px + env(safe-area-inset-bottom,
 
 .tgp__c .tgp__u{color:var(--accent-ink);font-weight:600;font-size:15px;text-decoration:none;margin-top:-6px;align-self:flex-start}
 .tgp__c .tgp__u:hover{text-decoration:underline}
+
+/* 25.12.2026 (решение Mik, аудит потерь заявок): на телефоне вернули нижнюю панель «цена + Заказать» только на карточках моделей и главной (прежняя панель «Тест-драйв» 12.11 убрана и не возвращается); чат поднят над панелью */
+@media (max-width:899px){
+  .dock.dock--sticky{display:flex!important}
+  body.has-sticky-dock .msgr{bottom:calc(92px + env(safe-area-inset-bottom,0px))!important}
+  body.has-sticky-dock .foot{padding-bottom:96px!important}
+}

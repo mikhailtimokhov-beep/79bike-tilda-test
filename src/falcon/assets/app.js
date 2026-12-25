@@ -173,7 +173,7 @@
     var m = bySlug(s), WA = '<button type="button" class="dock__wa" data-msgr aria-label="Написать в мессенджер"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.8-.8L3 20.5l1.4-4.6A8 8 0 0 1 3 11.5 8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5Z"/></svg></button>';
     if (page === "model") return '<div class="dock" id="dock"><span class="dock__pic">' + imgTag(s, firstImg(s), "", ' id="d-img"') + '</span><span class="dock__txt"><b id="d-name">' + esc(m.name) + '</b><span id="d-price">' + (m.price ? money(m.price) : "Старт продаж в 2027") + '</span></span>' + WA + '<a class="btn btn--main" href="#order">' + (m.price ? "Заказать" : "Узнать первым") + "</a></div>";
     var act = { delivery: ["#calc", "Рассчитать доставку"], credit: ["#order", "Узнать условия"], contacts: ["#visit", "Записаться"], testdrive: ["#visit", "Записаться"], warranty: ["#order", "Связаться с сервисом"], parts: ["#order", "Подобрать запчасть"] }[page] || ["testdrive.html#visit", "Тест-драйв"];
-    if (page === "home") return '<div class="dock" id="dock"><span class="dock__pic">' + imgTag(s, firstImg(s), "", ' id="d-img"') + '</span><span class="dock__txt"><b id="d-name">' + esc(m.name) + '</b><span id="d-price">' + money(m.price) + '</span></span>' + WA + '<a class="btn btn--main" href="testdrive.html#visit">Тест-драйв</a></div>';
+    if (page === "home") return '<div class="dock" id="dock"><span class="dock__pic">' + imgTag(s, firstImg(s), "", ' id="d-img"') + '</span><span class="dock__txt"><b id="d-name">' + esc(m.name) + '</b><span id="d-price">' + money(m.price) + '</span></span>' + WA + '<a class="btn btn--main" href="#order">Рассчитать цену</a></div>';
     return '<div class="dock dock--page" id="dock"><span class="dock__txt"><b>Шоурум «Речников 21»</b><span>В удобное время, по звонку</span></span>' + WA + '<a class="btn btn--main" href="' + act[0] + '">' + act[1] + "</a></div>";
   }
   function setDock(s) {
@@ -1583,6 +1583,13 @@
     var d = $("dock"); if (!d) return;
     var anchor = document.querySelector(".stage__go") || document.querySelector(".buy__actions");
     d.classList.add("is-off");
+    /* 25.12.2026 (решение Mik, аудит потерь заявок): на телефоне панель с ценой и кнопкой «Заказать» видна с первого экрана (карточка модели и главная); скрывается, только пока на экране сама форма заявки */
+    if (innerWidth < 900 && (page === "model" || page === "home") && "IntersectionObserver" in window) {
+      var form = $("order");
+      d.classList.add("dock--sticky"); document.body.classList.add("has-sticky-dock"); d.classList.remove("is-off"); document.body.classList.add("dock-on");
+      if (form) new IntersectionObserver(function (es) { es.forEach(function (en) { d.classList.toggle("is-off", en.isIntersecting); document.body.classList.toggle("dock-on", !en.isIntersecting); }); }, { threshold: 0.15 }).observe(form);
+      return;
+    }
     if (!anchor || !("IntersectionObserver" in window)) { d.classList.remove("is-off"); document.body.classList.add("dock-on"); return; }
     new IntersectionObserver(function (es) { es.forEach(function (en) { var off = en.isIntersecting || (page === "home" && en.boundingClientRect.top > 0); d.classList.toggle("is-off", off); document.body.classList.toggle("dock-on", !off); }); }).observe(anchor);
   })();
